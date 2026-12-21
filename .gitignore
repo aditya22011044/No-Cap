@@ -1,0 +1,60 @@
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# ---- Environments ----------------------------------------------------------
+.venv/
+venv/
+env/
+*.conda
+
+# ---- Credentials (NEVER commit) --------------------------------------------
+.env
+*.kaggle.json
+kaggle.json
+.kaggle/
+credentials.json
+secrets.*
+*.pem
+
+# ---- Runtime / caches ------------------------------------------------------
+.cache/
+processed_data/
+# NOTE: checkpoints/ (resumable training state, ~800 MB) is intentionally
+# excluded. saved_models/ IS committed on purpose — it holds the trained model
+# artifacts (the deployable deliverable), so a clone can run inference without
+# the raw datasets. Uncomment the line below to exclude weights again.
+checkpoints/
+# saved_models/
+artifacts/
+logs/
+*.log
+
+# ---- Notebook execution output --------------------------------------------
+notebooks/executed/
+
+# ---- Node / frontend -------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/node_modules/
+frontend/coverage/
+*.tsbuildinfo
+
+# ---- OS / editor -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,17 @@
+# NO-CAP AI — backend runtime requirements (modular monolith)
+#
+# Intentionally minimal: NO Docker, NO Redis, NO Celery, NO paid cloud.
+# PyTorch / torchvision are cluster-managed and deliberately NOT pinned here so
+# that installing this file cannot replace a working GPU build. The backend
+# imports and starts without torch; inference/foundation models load lazily.
+
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+psutil>=5.9
+PyYAML>=6.0
+httpx>=0.27
+numpy>=1.24,<3

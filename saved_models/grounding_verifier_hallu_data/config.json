@@ -1,0 +1,30 @@
+{
+  "model_id": "grounding_verifier_hallu_data",
+  "architecture_version": "1.0.0",
+  "optimizer": "adamw",
+  "scheduler": "cosine",
+  "max_epochs": 20,
+  "batch_size": 64,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "gradient_accumulation_steps": 1,
+  "gradient_clip_norm": 1.0,
+  "seed": 42,
+  "task": "single_label",
+  "feature_schema_hash": "9364b32bb01deb83",
+  "source_checkpoint_id": "grounding_verifier_hallu_data",
+  "dataset_version": "hallusegbench",
+  "dataset_fingerprint": null,
+  "split_manifest_hash": null,
+  "source_checkpoint": "best.pt",
+  "architecture": "GroundingReliabilityClassifier",
+  "hidden_dim": 256,
+  "num_classes": 4,
+  "dropout": 0.2,
+  "labels": [
+    "VALID_GROUNDING",
+    "INCORRECT_GROUNDING",
+    "DISTRACTOR_CONFUSION",
+    "INSUFFICIENT_EVIDENCE"
+  ]
+}

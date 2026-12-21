@@ -1,0 +1,9 @@
+{
+  "train_loss": 0.28692202313617554,
+  "epoch": 6.0,
+  "val_loss": 0.34688062041620665,
+  "val_accuracy": 0.9152169566086783,
+  "val_macro_f1": 0.9152059411794062,
+  "global_step": 3829.0,
+  "best_validation_metric": 0.9152059411794062
+}

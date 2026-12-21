@@ -1,0 +1,67 @@
+# NO-CAP AI — training config: video_verifier (Model 5).
+#
+# These are INITIAL, CONFIGURABLE DEFAULTS — NOT experimentally optimised values.
+# This file layers per-model overrides on top of the shared defaults in
+# configs/training/common.yaml. Keys that mirror common.yaml are kept so the file
+# is runnable on its own; per-model changes are marked "# override".
+
+inherits: configs/training/common.yaml
+model_id: video_verifier
+
+# Trainer / architecture metadata (matches configs/models.yaml -> custom_models).
+# Video runs are heavier per sample: a smaller batch with gradient accumulation
+# keeps the effective batch size while bounding GPU memory.
+training:
+  task: video
+  architecture: VideoClaimVerificationNetwork
+  num_classes: 3
+  temporal_encoder: transformer
+  frames:
+    default_frames: 16
+    minimum_frames: 8
+    maximum_frames: 32
+    adaptive_sampling: true
+
+# ---- shared defaults (configs/training/common.yaml) ------------------------
+seed: 42
+max_epochs: 15               # override: fewer epochs (each epoch is large)
+learning_rate: 0.0002        # override: lower LR for temporal attention stability
+weight_decay: 0.0001
+
+batch_size: 16               # override: smaller batch for multi-frame inputs
+gradient_accumulation_steps: 4   # override: preserve the effective batch size
+gradient_clip_norm: 1.0
+
+optimizer: adamw
+scheduler: cosine
+
+early_stopping_patience: 5
+early_stopping_metric: val_macro_f1
+early_stopping_mode: max
+
+mixed_precision: auto
+device: auto
+num_workers: 4               # override: decode-bound workloads benefit from more workers
+
+resume_training: true
+force_retrain: false
+
+checkpoint_every_epochs: 1
+checkpoint_every_optimizer_steps: 500
+checkpoint_every_minutes: 10
+
+save_best_model: true
+save_last_checkpoint: true
+keep_recent_checkpoints: 2
+
+reuse_existing_features: true
+allow_model_download: false
+allow_full_dataset_download: false
+
+max_train_samples: 50000
+max_validation_samples: 10000
+
+smoke_test: false
+
+class_weighting: balanced
+label_smoothing: 0.05        # override: light smoothing for the 3-way verdict head

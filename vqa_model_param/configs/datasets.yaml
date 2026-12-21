@@ -1,0 +1,113 @@
+# NO-CAP AI — dataset configuration
+#
+# Eight primary datasets:
+#   Remote (Kaggle):  coco2017, vqa_v2, gqa
+#   Local:            msrvtt, msvd_qa, visual_genome, hallusegbench, hallusionbench
+#
+# Folder names under `data_root` are INITIAL DEFAULTS. The dataset discovery
+# utility (src/data/discovery.py) detects supported alternative folder names and
+# reports ambiguous matches. Do not assume these paths before running the
+# dataset inventory notebook (01_dataset_inventory_and_validation).
+
+data_root: ./Data
+
+remote:
+  access_mode: strict_streaming        # strict_streaming | bounded_cache | existing_mount | streaming_mirror
+  allow_full_download: false
+  allow_temporary_cache: false
+  max_cache_gb: 2
+  connect_timeout_seconds: 20
+  read_timeout_seconds: 60
+  max_retries: 5
+  backoff_seconds: 2
+  max_concurrent_requests: 4
+  verify_checksums: true
+  scratch_dir: ./.cache/remote
+  reuse_existing_mount: true           # use a read-only mount if the infra provides one
+  require_identity_verification: true  # for streaming_mirror fallbacks
+
+datasets:
+  coco2017:
+    enabled: true
+    source: kaggle
+    access: remote
+    dataset_id: snikhilrao/coco-2017
+    version: null
+    role: train
+    annotation_files: {}
+    media_source: null
+    local_hints: ["coco2017", "coco", "COCO"]
+    tasks: [object_existence, object_counting, caption_verification, grounding, segmentation]
+
+  vqa_v2:
+    enabled: true
+    source: kaggle
+    access: remote
+    dataset_id: mnhlfuch/vqa-v2
+    version: null
+    role: train
+    annotation_files: {}
+    media_provider: coco2017
+    local_hints: ["vqa_v2", "vqa", "VQA"]
+    tasks: [visual_question_answering, yes_no, counting, attributes, answer_ambiguity]
+
+  gqa:
+    enabled: true
+    source: kaggle
+    access: remote
+    dataset_id: ammarmasselhy/gqa-questions
+    version: null
+    role: train
+    annotation_files: {}
+    media_provider: visual_genome
+    local_hints: ["GQA", "gqa"]
+    tasks: [spatial_reasoning, compositional_reasoning, relationship_verification, false_premise]
+
+  msrvtt:
+    enabled: true
+    access: local
+    role: train
+    path: MSRVTT
+    local_hints: ["MSRVTT", "MSR-VTT", "msrvtt"]
+    tasks: [video_caption_verification, action_hallucination, video_text_alignment]
+
+  msvd_qa:
+    enabled: true
+    access: local
+    role: train
+    path: MSVD_QA
+    local_hints: ["MSVD_QA", "MSVD-QA", "msvd_qa"]
+    tasks: [video_question_answering, action_verification, answer_consistency]
+
+  visual_genome:
+    enabled: true
+    access: local
+    role: train
+    path: Visual_Genome
+    local_hints: ["Visual_Genome", "visual_genome", "VG"]
+    tasks: [objects, attributes, relationships, scene_graphs, region_descriptions]
+
+  hallusegbench:
+    enabled: true
+    access: local
+    role: external_benchmark
+    path: hallu_data
+    local_hints: ["hallu_dataset", "hallu_data", "HalluSegBench"]
+    tasks: [counterfactual_pairs, object_substitution, distractor_rejection, segmentation_hallucination]
+
+  hallusionbench:
+    enabled: true
+    access: local
+    role: external_benchmark
+    path: HallusionBench
+    local_hints: ["HallusionBench", "HallusionBench-main", "hallusionbench"]
+    tasks: [visual_illusion, language_hallucination, visual_reasoning]
+
+splits:
+  train: 0.70
+  validation: 0.10
+  calibration: 0.10
+  test: 0.10
+  group_by: canonical_media_id     # all claims for one media stay in one split
+  keep_counterfactual_pairs_together: true
+  keep_external_benchmarks_independent: true

@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "dtype": "float16",
+  "dimensions": {
+    "clip_features": 512,
+    "text_features": 384,
+    "detection_features": 10,
+    "quality_features": 12,
+    "evidence_features": 16
+  },
+  "encoders": {
+    "clip_features": "openai/clip-vit-base-patch32",
+    "text_features": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "preprocessing": {}
+}

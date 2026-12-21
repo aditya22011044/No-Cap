@@ -1,0 +1,74 @@
+[
+  {
+    "train_loss": 0.08510717606577184,
+    "epoch": 0,
+    "val_loss": 0.0551989425115193,
+    "val_macro_f1": 0.2515004229963534,
+    "val_micro_f1": 0.637397725004989,
+    "global_step": 547,
+    "best_validation_metric": 0.2515004229963534
+  },
+  {
+    "train_loss": 0.052158391910181186,
+    "epoch": 1,
+    "val_loss": 0.04994297513290297,
+    "val_macro_f1": 0.27083578953575305,
+    "val_micro_f1": 0.6805321341577666,
+    "global_step": 1094,
+    "best_validation_metric": 0.27083578953575305
+  },
+  {
+    "train_loss": 0.04619019555517045,
+    "epoch": 2,
+    "val_loss": 0.04780994101038462,
+    "val_macro_f1": 0.2749762408280709,
+    "val_micro_f1": 0.6923490413904319,
+    "global_step": 1641,
+    "best_validation_metric": 0.2749762408280709
+  },
+  {
+    "train_loss": 0.04343222655437655,
+    "epoch": 3,
+    "val_loss": 0.04695615254908423,
+    "val_macro_f1": 0.26447517570217033,
+    "val_micro_f1": 0.668503937007874,
+    "global_step": 2188,
+    "best_validation_metric": 0.2749762408280709
+  },
+  {
+    "train_loss": 0.04120661724542678,
+    "epoch": 4,
+    "val_loss": 0.045233756280209446,
+    "val_macro_f1": 0.2720033644188663,
+    "val_micro_f1": 0.6836792991811084,
+    "global_step": 2735,
+    "best_validation_metric": 0.2749762408280709
+  },
+  {
+    "train_loss": 0.0396233291911741,
+    "epoch": 5,
+    "val_loss": 0.04610218807960613,
+    "val_macro_f1": 0.2714329163796353,
+    "val_micro_f1": 0.6793168880455408,
+    "global_step": 3282,
+    "best_validation_metric": 0.2749762408280709
+  },
+  {
+    "train_loss": 0.03812426345004024,
+    "epoch": 6,
+    "val_loss": 0.04542063589243195,
+    "val_macro_f1": 0.2738600495068018,
+    "val_micro_f1": 0.6862781604915286,
+    "global_step": 3829,
+    "best_validation_metric": 0.2749762408280709
+  },
+  {
+    "train_loss": 0.03698394776167011,
+    "epoch": 7,
+    "val_loss": 0.04487658011479468,
+    "val_macro_f1": 0.2722614565553252,
+    "val_micro_f1": 0.6826095274536063,
+    "global_step": 4376,
+    "best_validation_metric": 0.2749762408280709
+  }
+]

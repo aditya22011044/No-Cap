@@ -1,0 +1,51 @@
+# NO-CAP AI — shared training defaults.
+# These are initial configurable defaults, NOT experimentally optimized values.
+# Each model-specific config is merged on top of this file at load time.
+
+seed: 42
+max_epochs: 20
+learning_rate: 0.0003
+weight_decay: 0.0001
+
+batch_size: 64
+gradient_accumulation_steps: 1
+gradient_clip_norm: 1.0
+
+optimizer: adamw                # adamw | adam | sgd
+scheduler: cosine               # cosine | linear | plateau | none
+
+early_stopping_patience: 5
+early_stopping_metric: val_macro_f1
+early_stopping_mode: max
+
+mixed_precision: auto           # auto | bf16 | fp16 | fp32
+device: auto
+num_workers: 2
+
+resume_training: true
+force_retrain: false
+
+checkpoint_every_epochs: 1
+checkpoint_every_optimizer_steps: 500
+checkpoint_every_minutes: 10
+
+save_best_model: true
+save_last_checkpoint: true
+keep_recent_checkpoints: 2
+
+reuse_existing_features: true
+allow_model_download: false
+allow_full_dataset_download: false
+
+max_train_samples: 50000
+max_validation_samples: 10000
+
+smoke_test: false
+
+class_weighting: balanced       # none | balanced
+label_smoothing: 0.0
+
+# full-data profile: opt-in only, never the default
+full_data_profile:
+  max_train_samples: -1
+  max_validation_samples: -1

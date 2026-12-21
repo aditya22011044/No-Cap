@@ -1,0 +1,73 @@
+{
+  "model_id": "video_verifier_msrvtt",
+  "model_version": "0.1.0",
+  "architecture": "VideoClaimVerificationNetwork",
+  "artifact_location": "C:\\No Cap AI\\saved_models\\video_verifier_msrvtt",
+  "state": "READY",
+  "training_config": {
+    "model_id": "video_verifier_msrvtt",
+    "architecture_version": "1.0.0",
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "max_epochs": 15,
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "gradient_accumulation_steps": 4,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "task": "video",
+    "feature_schema_hash": "f169e854300ebcf5",
+    "source_checkpoint_id": "video_verifier_msrvtt",
+    "dataset_version": "msrvtt",
+    "dataset_fingerprint": null,
+    "split_manifest_hash": null,
+    "source_checkpoint": "best.pt",
+    "architecture": "VideoClaimVerificationNetwork",
+    "hidden_dim": 512,
+    "num_classes": 3,
+    "dropout": 0.2,
+    "temporal_encoder": "transformer",
+    "default_frames": 16,
+    "minimum_frames": 8,
+    "maximum_frames": 32,
+    "adaptive_sampling": true
+  },
+  "dataset_version": "msrvtt",
+  "dataset_fingerprint": null,
+  "feature_schema": {
+    "version": "1.0",
+    "dtype": "float16",
+    "dimensions": {
+      "video_frame_features": 512,
+      "text_features": 384
+    },
+    "encoders": {
+      "clip_features": "openai/clip-vit-base-patch32",
+      "text_features": "sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "preprocessing": {}
+  },
+  "feature_schema_hash": "f169e854300ebcf5",
+  "split_manifest_hash": null,
+  "validation_metrics": {
+    "train_loss": 0.18815282878671966,
+    "epoch": 11.0,
+    "val_loss": 0.4183678900281461,
+    "val_accuracy": 0.8976818545163869,
+    "val_macro_f1": 0.9154270686814554,
+    "global_step": 6564.0,
+    "best_validation_metric": 0.9154270686814554
+  },
+  "calibration_status": "none",
+  "foundation_model_dependencies": [
+    "openai/clip-vit-base-patch32",
+    "sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "file_checksum": "1b5cbcd9bda4766dfaba7fd85406e0e7e783a00df031ef0903c8fc39097b13fb",
+  "training_timestamp": "2026-12-18T18:13:35.016415+00:00",
+  "last_completed_epoch": 11,
+  "global_training_step": 6564,
+  "compatibility": null,
+  "error": null
+}

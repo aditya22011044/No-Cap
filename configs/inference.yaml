@@ -1,0 +1,55 @@
+# NO-CAP AI — inference / agent runtime configuration
+
+runtime:
+  device: auto
+  max_tool_calls: 24
+  inference_timeout_seconds: 120
+  max_correction_loops: 2
+  enable_proactive_mode: true
+  enable_reactive_mode: true
+  concurrent_jobs: 2
+  stream_events: true
+
+verification:
+  default_verdict_threshold: 0.5
+  abstain_below_confidence: 0.45
+  require_evidence_for_support: true
+  hallucination_thresholds: {}    # per-category thresholds filled after calibration
+  use_calibrated_probabilities: true
+
+grounding:
+  box_threshold: 0.30
+  text_threshold: 0.25
+  max_boxes: 20
+
+segmentation:
+  max_masks: 20
+  min_mask_area_ratio: 0.0005
+
+video:
+  default_frames: 16
+  minimum_frames: 8
+  maximum_frames: 32
+  adaptive_sampling: true
+  second_pass_when_insufficient: true
+
+retrieval:
+  backend: faiss                 # faiss | numpy
+  top_k: 8
+  rerank: true
+  require_same_media: true
+  exclude_ground_truth_answers: true
+  lexical_weight: 0.2
+
+uploads:
+  max_image_mb: 20
+  max_video_mb: 200
+  allowed_image_types: [image/jpeg, image/png, image/webp]
+  allowed_video_types: [video/mp4, video/avi, video/x-msvideo, video/webm]
+  cleanup_after_seconds: 86400
+
+security:
+  cors_origins: ["http://localhost:5173", "http://127.0.0.1:5173"]
+  sanitize_logs: true
+  treat_retrieved_text_as_untrusted: true
+  send_media_to_external_apis: false

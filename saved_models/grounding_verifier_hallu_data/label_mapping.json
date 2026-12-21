@@ -1,0 +1,14 @@
+{
+  "labels": [
+    "VALID_GROUNDING",
+    "INCORRECT_GROUNDING",
+    "DISTRACTOR_CONFUSION",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "label_to_index": {
+    "VALID_GROUNDING": 0,
+    "INCORRECT_GROUNDING": 1,
+    "DISTRACTOR_CONFUSION": 2,
+    "INSUFFICIENT_EVIDENCE": 3
+  }
+}

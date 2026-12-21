@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nocap-ai"
+version = "0.1.0"
+description = "NO-CAP AI — Agentic Multimodal Hallucination Detection, Counterfactual Visual Grounding, Evidence Verification and Autonomous Self-Correction System."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Aditya Atole", url = "https://github.com/aditya22011044" }]
+license = { text = "MIT" }
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["src"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+markers = [
+    "integration: lightweight integration tests (no GPU, no network)",
+    "slow: slower tests that can be skipped in quick runs",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["Data", "processed_data", "artifacts", "notebooks", "frontend", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = [
+    "E501",   # line length handled by formatter
+    "B008",   # FastAPI Depends() in defaults is idiomatic
+    "UP038",  # isinstance tuple form is intentional in places
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"notebooks/*" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"

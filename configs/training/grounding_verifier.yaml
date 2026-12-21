@@ -1,0 +1,60 @@
+# NO-CAP AI — training config: grounding_verifier (Model 4).
+#
+# These are INITIAL, CONFIGURABLE DEFAULTS — NOT experimentally optimised values.
+# This file layers per-model overrides on top of the shared defaults in
+# configs/training/common.yaml. Keys that mirror common.yaml are kept so the file
+# is runnable on its own; per-model changes are marked "# override".
+
+inherits: configs/training/common.yaml
+model_id: grounding_verifier
+
+# Trainer / architecture metadata (matches configs/models.yaml -> custom_models).
+# "grounding" is an accepted trainer task alias for the single-label reliability head.
+training:
+  task: grounding
+  architecture: GroundingReliabilityClassifier
+  labels: [VALID_GROUNDING, INCORRECT_GROUNDING, DISTRACTOR_CONFUSION, INSUFFICIENT_EVIDENCE]
+
+# ---- shared defaults (configs/training/common.yaml) ------------------------
+seed: 42
+max_epochs: 20
+learning_rate: 0.0003
+weight_decay: 0.0001
+
+batch_size: 64
+gradient_accumulation_steps: 1
+gradient_clip_norm: 1.0
+
+optimizer: adamw
+scheduler: cosine
+
+early_stopping_patience: 5
+early_stopping_metric: val_macro_f1
+early_stopping_mode: max
+
+mixed_precision: auto
+device: auto
+num_workers: 2
+
+resume_training: true
+force_retrain: false
+
+checkpoint_every_epochs: 1
+checkpoint_every_optimizer_steps: 500
+checkpoint_every_minutes: 10
+
+save_best_model: true
+save_last_checkpoint: true
+keep_recent_checkpoints: 2
+
+reuse_existing_features: true
+allow_model_download: false
+allow_full_dataset_download: false
+
+max_train_samples: 50000
+max_validation_samples: 10000
+
+smoke_test: false
+
+class_weighting: balanced
+label_smoothing: 0.05        # override: light smoothing for the 4-way grounding head

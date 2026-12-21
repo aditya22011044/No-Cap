@@ -1,0 +1,87 @@
+{
+  "model_id": "hallucination_classifier",
+  "model_version": "0.1.0",
+  "architecture": "HallucinationTypeClassifier",
+  "artifact_location": "C:\\No Cap AI\\saved_models\\hallucination_classifier",
+  "state": "READY",
+  "training_config": {
+    "model_id": "hallucination_classifier",
+    "architecture_version": "1.0.0",
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "max_epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "gradient_accumulation_steps": 1,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "task": "multi_label",
+    "feature_schema_hash": "f75371b03f070c2b",
+    "source_checkpoint_id": "hallucination_classifier",
+    "dataset_version": "gqa",
+    "dataset_fingerprint": null,
+    "split_manifest_hash": null,
+    "source_checkpoint": "best.pt",
+    "architecture": "HallucinationTypeClassifier",
+    "hidden_dim": 512,
+    "dropout": 0.2,
+    "labels": [
+      "OBJECT",
+      "ATTRIBUTE",
+      "COUNT",
+      "SPATIAL",
+      "RELATIONSHIP",
+      "ACTION",
+      "TEMPORAL",
+      "GENERAL_SEMANTIC",
+      "GROUNDING_HALLUCINATION",
+      "SEGMENTATION_HALLUCINATION",
+      "FALSE_POSITIVE_GROUNDING",
+      "OBJECT_SUBSTITUTION_ERROR",
+      "DISTRACTOR_CONFUSION",
+      "FALSE_PREMISE",
+      "COMPOSITIONAL_REASONING_ERROR"
+    ]
+  },
+  "dataset_version": "gqa",
+  "dataset_fingerprint": null,
+  "feature_schema": {
+    "version": "1.0",
+    "dtype": "float16",
+    "dimensions": {
+      "clip_features": 512,
+      "text_features": 384,
+      "detection_features": 10,
+      "quality_features": 12,
+      "evidence_features": 16
+    },
+    "encoders": {
+      "clip_features": "openai/clip-vit-base-patch32",
+      "text_features": "sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "preprocessing": {}
+  },
+  "feature_schema_hash": "f75371b03f070c2b",
+  "split_manifest_hash": null,
+  "validation_metrics": {
+    "train_loss": 0.04619019555517045,
+    "epoch": 2.0,
+    "val_loss": 0.04780994101038462,
+    "val_macro_f1": 0.2749762408280709,
+    "val_micro_f1": 0.6923490413904319,
+    "global_step": 1641.0,
+    "best_validation_metric": 0.2749762408280709
+  },
+  "calibration_status": "none",
+  "foundation_model_dependencies": [
+    "openai/clip-vit-base-patch32",
+    "sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "file_checksum": "df81259d8a84b37354d646a20e7fe4db537185206ad42ffebbe355e997beca9a",
+  "training_timestamp": "2026-12-18T18:13:32.062553+00:00",
+  "last_completed_epoch": 2,
+  "global_training_step": 1641,
+  "compatibility": null,
+  "error": null
+}

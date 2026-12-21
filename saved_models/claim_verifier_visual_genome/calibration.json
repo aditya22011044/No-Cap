@@ -1,0 +1,4 @@
+{
+  "method": "none",
+  "reason": "finalized from trained checkpoint (calibration split features not present locally)"
+}

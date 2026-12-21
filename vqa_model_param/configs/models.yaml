@@ -1,0 +1,88 @@
+# NO-CAP AI — foundation and custom model configuration
+
+foundation_models:
+  vlm:
+    id: Qwen/Qwen2.5-VL-3B-Instruct
+    revision: null
+    dtype: auto                # auto | bf16 | fp16 | fp32
+    device: auto
+    max_new_tokens: 512
+    allow_download: false
+    # compatible alternatives are permitted via configuration
+    alternatives:
+      - Qwen/Qwen2.5-VL-7B-Instruct
+      - Qwen/Qwen2.5-VL-32B-Instruct
+
+  grounding:
+    id: IDEA-Research/grounding-dino-tiny
+    revision: null
+    box_threshold: 0.30
+    text_threshold: 0.25
+    allow_download: false
+
+  segmentation:
+    id: facebook/sam2-hiera-tiny
+    revision: null
+    allow_download: false
+
+  clip:
+    id: openai/clip-vit-base-patch32
+    revision: null
+    allow_download: false
+
+  text_encoder:
+    id: sentence-transformers/all-MiniLM-L6-v2
+    revision: null
+    allow_download: false
+
+  nli:
+    id: cross-encoder/nli-deberta-v3-base
+    revision: null
+    enabled: false
+
+lora:
+  enabled: false               # LoRA fine-tuning disabled by default
+  r: 8
+  alpha: 16
+  dropout: 0.1
+
+# Model manager: never load every foundation model simultaneously.
+manager:
+  device: auto
+  max_resident_models: 2
+  unload_on_evict: true
+  log_memory: true
+
+custom_models:
+  claim_verifier:
+    architecture: MultimodalClaimVerificationNetwork
+    num_classes: 3
+    hidden_dim: 512
+    dropout: 0.2
+    feature_modules: [clip_features, text_features, detection_features, count_features, attribute_features, relationship_features, quality_features, evidence_features]
+  hallucination_classifier:
+    architecture: HallucinationTypeClassifier
+    hidden_dim: 512
+    dropout: 0.2
+    labels: [OBJECT, ATTRIBUTE, COUNT, SPATIAL, RELATIONSHIP, ACTION, TEMPORAL, GENERAL_SEMANTIC, GROUNDING_HALLUCINATION, SEGMENTATION_HALLUCINATION, FALSE_POSITIVE_GROUNDING, OBJECT_SUBSTITUTION_ERROR, DISTRACTOR_CONFUSION, FALSE_PREMISE, COMPOSITIONAL_REASONING_ERROR]
+  uncertainty_classifier:
+    architecture: UncertaintyClassifier
+    hidden_dim: 256
+    dropout: 0.2
+    labels: [ANSWERABLE, INSUFFICIENT_EVIDENCE, AMBIGUOUS]
+  grounding_verifier:
+    architecture: GroundingReliabilityClassifier
+    hidden_dim: 256
+    dropout: 0.2
+    labels: [VALID_GROUNDING, INCORRECT_GROUNDING, DISTRACTOR_CONFUSION, INSUFFICIENT_EVIDENCE]
+  video_verifier:
+    architecture: VideoClaimVerificationNetwork
+    num_classes: 3
+    hidden_dim: 512
+    temporal_encoder: transformer   # transformer | gru
+    dropout: 0.2
+    frames:
+      default_frames: 16
+      minimum_frames: 8
+      maximum_frames: 32
+      adaptive_sampling: true

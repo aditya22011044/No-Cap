@@ -1,0 +1,75 @@
+{
+  "model_id": "uncertainty_classifier",
+  "model_version": "0.1.0",
+  "architecture": "UncertaintyClassifier",
+  "artifact_location": "C:\\No Cap AI\\saved_models\\uncertainty_classifier",
+  "state": "READY",
+  "training_config": {
+    "model_id": "uncertainty_classifier",
+    "architecture_version": "1.0.0",
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "max_epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_accumulation_steps": 1,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "task": "single_label",
+    "feature_schema_hash": "28f15a391653e256",
+    "source_checkpoint_id": "uncertainty_classifier",
+    "dataset_version": "vqa_v2",
+    "dataset_fingerprint": null,
+    "split_manifest_hash": null,
+    "source_checkpoint": "best.pt",
+    "architecture": "UncertaintyClassifier",
+    "hidden_dim": 256,
+    "num_classes": 3,
+    "dropout": 0.2,
+    "labels": [
+      "ANSWERABLE",
+      "INSUFFICIENT_EVIDENCE",
+      "AMBIGUOUS"
+    ]
+  },
+  "dataset_version": "vqa_v2",
+  "dataset_fingerprint": null,
+  "feature_schema": {
+    "version": "1.0",
+    "dtype": "float16",
+    "dimensions": {
+      "clip_features": 512,
+      "text_features": 384,
+      "quality_features": 12,
+      "evidence_features": 16
+    },
+    "encoders": {
+      "clip_features": "openai/clip-vit-base-patch32",
+      "text_features": "sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "preprocessing": {}
+  },
+  "feature_schema_hash": "28f15a391653e256",
+  "split_manifest_hash": null,
+  "validation_metrics": {
+    "train_loss": 0.39564312882789526,
+    "epoch": 4.0,
+    "val_loss": 0.4411290423779548,
+    "val_accuracy": 0.8563149480415667,
+    "val_macro_f1": 0.8517766957042134,
+    "global_step": 2735.0,
+    "best_validation_metric": 0.8517766957042134
+  },
+  "calibration_status": "none",
+  "foundation_model_dependencies": [
+    "openai/clip-vit-base-patch32",
+    "sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "file_checksum": "678fe7251bb678e55769f7968c4ab6476b5e31327148d488ba925eb3bd07f30e",
+  "training_timestamp": "2026-12-18T18:13:32.264912+00:00",
+  "last_completed_epoch": 4,
+  "global_training_step": 2735,
+  "compatibility": null,
+  "error": null
+}

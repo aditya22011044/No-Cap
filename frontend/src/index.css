@@ -1,0 +1,431 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================================== */
+/* NO-CAP AI — Neo-Brutalist Streetwear / Vinyl Tracklist Design Tokens   */
+/* Dark  = "No-Cap Black"  : pure obsidian, electric yellow, signal red. */
+/* Light = "Zine Paper"    : raw newsprint, heavy ink, brutalist blocks. */
+/* ===================================================================== */
+
+@layer base {
+  :root {
+    /* Zine Paper (light) */
+    --background: 48 20% 94%;
+    --foreground: 0 0% 4%;
+
+    --surface: 0 0% 100%;
+    --surface-muted: 48 12% 89%;
+    --surface-raised: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    /* Electric Yellow primary action */
+    --primary: 54 100% 50%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 6%;
+
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 38%;
+
+    /* Signal Cap Red */
+    --accent: 356 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 356 100% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 12%;
+    --input: 0 0% 15%;
+    --ring: 54 100% 50%;
+
+    --shadow-color: 0 0% 4%;
+
+    /* Semantic verdict & sticker tokens */
+    --supported: 151 100% 38%;
+    --contradicted: 356 100% 54%;
+    --insufficient: 50 100% 48%;
+    --unavailable: 0 0% 45%;
+
+    --sticker-yellow: 54 100% 50%;
+    --sticker-red: 356 100% 55%;
+    --sticker-green: 151 100% 45%;
+    --sticker-purple: 258 88% 64%;
+
+    --radius: 0px;
+  }
+
+  .dark {
+    /* No-Cap Black (dark) — pure obsidian, sharp contrast, loud stickers */
+    --background: 0 0% 3.5%;
+    --foreground: 0 0% 100%;
+
+    --surface: 0 0% 5.5%;
+    --surface-muted: 0 0% 9%;
+    --surface-raised: 0 0% 11.5%;
+
+    --card: 0 0% 5.5%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 6.5%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Electric Yellow primary action */
+    --primary: 54 100% 50%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Signal Cap Red */
+    --accent: 356 100% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 356 100% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 24%;
+    --ring: 54 100% 50%;
+
+    --shadow-color: 0 0% 100%;
+
+    /* Semantic verdict & sticker tokens */
+    --supported: 151 100% 45%;
+    --contradicted: 356 100% 56%;
+    --insufficient: 54 100% 50%;
+    --unavailable: 0 0% 48%;
+
+    --sticker-yellow: 54 100% 50%;
+    --sticker-red: 356 100% 56%;
+    --sticker-green: 151 100% 45%;
+    --sticker-purple: 258 88% 64%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--sticker-yellow));
+    color: #080808;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* Brutalist flat obsidian / newsprint canvas */
+  .brutal-canvas,
+  .gothic-canvas {
+    background-color: hsl(var(--background));
+  }
+
+  .metal-panel {
+    background-color: hsl(var(--surface));
+  }
+
+  .metal-edge {
+    border: 1.5px solid hsl(var(--border));
+  }
+
+  .brutal-card {
+    border: 1.5px solid hsl(var(--border));
+    background-color: hsl(var(--surface));
+  }
+
+  .brutal-btn-shadow {
+    box-shadow: 4px 4px 0px 0px hsl(var(--shadow-color));
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .brutal-btn-shadow:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px 0px hsl(var(--shadow-color));
+  }
+  .brutal-btn-shadow:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px hsl(var(--shadow-color));
+  }
+
+  .brutal-block-shadow {
+    box-shadow: 5px 5px 0px 0px hsl(var(--shadow-color));
+  }
+
+  .brutal-hazard {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--sticker-red)) 0px,
+      hsl(var(--sticker-red)) 11px,
+      #101010 11px,
+      #101010 22px
+    );
+  }
+
+  .cap-hero-shadow {
+    text-shadow: 5px 5px 0px hsl(var(--sticker-red));
+  }
+
+  .stat-mono {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Viewfinder corner brackets for visual evidence frames */
+  .viewfinder-frame {
+    position: relative;
+  }
+  .viewfinder-frame::before,
+  .viewfinder-frame::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: 14px;
+    height: 14px;
+    z-index: 10;
+    border-color: hsl(var(--sticker-yellow));
+  }
+  .viewfinder-frame::before {
+    top: 8px;
+    left: 8px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .viewfinder-frame::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  /* Sidebar focus-visible: 3px green (#19E67A) outline with 3px offset */
+  .sidebar-focus-ring:focus-visible {
+    outline: 3px solid #19E67A;
+    outline-offset: 3px;
+  }
+}
+
+/* ===================================================================== */
+/* Sidebar Mixtape / Streetwear Motion (Respects prefers-reduced-motion) */
+/* ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sidebar-logo-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(5px);
+    }
+    85% {
+      transform: translateY(-2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sidebar-cap-land {
+    0% {
+      transform: scale(1, 1) translateX(0);
+    }
+    45% {
+      transform: scale(1.06, 0.92) translateX(0);
+    }
+    60% {
+      transform: scale(0.98, 1.03) translateX(-3px);
+    }
+    75% {
+      transform: scale(1.01, 0.99) translateX(3px);
+    }
+    88% {
+      transform: scale(1, 1) translateX(-1.5px);
+    }
+    100% {
+      transform: scale(1, 1) translateX(0);
+    }
+  }
+
+  @keyframes sidebar-streaks-flicker {
+    0% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.15;
+    }
+    65% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 0.35;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sidebar-label-glitch {
+    0% {
+      text-shadow: -2px 0 #FF2E2E, 2px 0 #2F6BFF;
+      transform: translateX(-1px);
+    }
+    50% {
+      text-shadow: 2px 0 #FF2E2E, -2px 0 #2F6BFF;
+      transform: translateX(1px);
+    }
+    100% {
+      text-shadow: none;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sidebar-active-dot {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.4);
+    }
+  }
+
+  @keyframes sidebar-status-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(25, 230, 122, 0.75), 0 0 8px rgba(25, 230, 122, 0.65);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(25, 230, 122, 0), 0 0 14px rgba(25, 230, 122, 0.9);
+    }
+  }
+
+  .sidebar-logo-drop {
+    animation: sidebar-logo-drop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sidebar-cap-land {
+    transform-origin: 34px 48px;
+    animation: sidebar-cap-land 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sidebar-cap-hover-target {
+    transform-origin: 36px 38px;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sidebar-logo-link:hover .sidebar-cap-hover-target {
+    transform: rotate(-14deg) scale(1.1);
+  }
+
+  .sidebar-logo-link:hover .sidebar-streaks {
+    animation: sidebar-streaks-flicker 240ms ease-in-out 1;
+  }
+
+  .sidebar-group-label:hover {
+    animation: sidebar-label-glitch 120ms steps(2, end) 1;
+  }
+
+  .sidebar-active-dot {
+    animation: sidebar-active-dot 1.4s ease-in-out infinite;
+  }
+
+  .sidebar-status-dot-online {
+    animation: sidebar-status-glow 2s ease-in-out infinite;
+  }
+
+  .sidebar-nav-item {
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .sidebar-nav-item:hover {
+    transform: translateX(8px) rotate(-1.5deg);
+  }
+
+  .sidebar-nav-item:active {
+    transform: translateX(8px) rotate(-1.5deg) translateY(2px);
+  }
+
+  .sidebar-nav-item-active:hover {
+    transform: translateX(8px) rotate(-1.5deg);
+  }
+
+  .sidebar-nav-item-active:active {
+    transform: translateY(2px);
+  }
+
+  .sidebar-drawer-transition {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sidebar-scrim-transition {
+    transition: opacity 250ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-nav-item,
+  .sidebar-drawer-transition,
+  .sidebar-scrim-transition,
+  .sidebar-cap-hover-target {
+    transition: color 0s, border-color 0s, background-color 0s;
+  }
+}

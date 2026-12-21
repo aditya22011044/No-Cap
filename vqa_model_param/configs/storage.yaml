@@ -1,0 +1,36 @@
+# NO-CAP AI — storage and cache budget configuration
+
+paths:
+  processed_data: ./processed_data
+  features: ./processed_data/features
+  nocap_bench: ./processed_data/nocap_bench
+  checkpoints: ./checkpoints
+  saved_models: ./saved_models
+  artifacts: ./artifacts
+  cache: ./.cache
+
+features:
+  dtype: float16                # float16 | float32
+  storage_format: npy            # npy | parquet
+  shard_size: 4096
+  memory_map: true
+  integrity_check: true
+  reuse_existing: true
+  max_cache_gb: 40
+  cleanup_never_deletes: [checkpoints, saved_models]
+
+storage:
+  warn_free_gb_below: 10
+  hard_stop_free_gb_below: 2
+  count_decoded_media_on_disk: false
+
+checkpoints:
+  keep_recent: 2
+  keep_previous: 1
+  verify_after_write: true
+
+remote_cache:
+  enabled: false
+  max_gb: 2
+  eviction: lru
+  scratch_dir: ./.cache/remote

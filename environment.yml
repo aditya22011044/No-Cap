@@ -1,0 +1,33 @@
+# NO-CAP AI — Conda environment definition
+#
+# Mirrors requirements.txt for a self-contained, CPU-portable environment.
+# On the PARAM GPU portal, prefer scripts/setup_environment.sh which protects the
+# cluster's existing PyTorch/CUDA build. See docs/GPU_SETUP.md.
+#
+# Create with:   conda env create -f environment.yml
+# Then register: python -m ipykernel install --user --name nocap-ai
+
+name: nocap-ai
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip>=24
+  - numpy>=1.24
+  - pandas>=2.0
+  - scipy>=1.11
+  - scikit-learn>=1.3
+  - pyarrow>=14.0
+  - pyyaml>=6.0
+  - tqdm>=4.66
+  - psutil>=5.9
+  - filelock>=3.14
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - plotly>=5.22
+  - jupyter
+  - ipykernel>=6.29
+  - pip:
+      # PyTorch is intentionally omitted — install the cluster-appropriate build
+      # separately for GPU nodes (see docs/GPU_SETUP.md).
+      - -r requirements.txt

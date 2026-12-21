@@ -1,0 +1,12 @@
+{
+  "labels": [
+    "ANSWERABLE",
+    "INSUFFICIENT_EVIDENCE",
+    "AMBIGUOUS"
+  ],
+  "label_to_index": {
+    "ANSWERABLE": 0,
+    "INSUFFICIENT_EVIDENCE": 1,
+    "AMBIGUOUS": 2
+  }
+}
